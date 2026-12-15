@@ -1,0 +1,124 @@
+@startuml
+title Университетская информационная система — классы (reverse engineering)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+hide empty members
+abstract class Employee {
+  -int ssNo
+  -String name
+  -String email
+  #Employee(int, String, String)
+  +int getSsNo()
+  +String getName()
+  +String getEmail()
+}
+class AdministrativeEmployee {
+  +AdministrativeEmployee(int, String, String)
+}
+AdministrativeEmployee --|> Employee
+class ResearchAssociate {
+  -String fieldOfStudy
+  -Set<Institute> institutes
+  +ResearchAssociate(int, String, String, String, Institute)
+  +String getFieldOfStudy()
+  +void attachInstitute(Institute)
+  +Set<Institute> getInstitutes()
+}
+ResearchAssociate --|> Employee
+class Lecturer {
+  -Set<Course> courses
+  +Lecturer(int, String, String, String, Institute, Course)
+  +void teach(Course)
+  +Set<Course> getCourses()
+}
+Lecturer --|> ResearchAssociate
+class Institute {
+  -String name
+  -String address
+  +Institute(String, String)
+  +String getName()
+  +String getAddress()
+}
+class Faculty {
+  -String name
+  -Employee dean
+  -List<Institute> institutes
+  +Faculty(String, Employee, Institute)
+  +String getName()
+  +Employee getDean()
+  +void addInstitute(Institute)
+  +List<Institute> getInstitutes()
+}
+class Project {
+  -String name
+  -LocalDate start
+  -LocalDate end
+  +Project(String, LocalDate, LocalDate)
+  +String getName()
+  +LocalDate getStart()
+  +LocalDate getEnd()
+}
+class Participation {
+  -ResearchAssociate researcher
+  -Project project
+  -int hours
+  +Participation(ResearchAssociate, Project, int)
+  +ResearchAssociate getResearcher()
+  +Project getProject()
+  +int getHours()
+}
+class Course {
+  -int id
+  -String name
+  -float hours
+  +Course(int, String, float)
+  +int getId()
+  +String getName()
+  +float getHours()
+}
+class University {
+  -String name
+  -List<Faculty> faculties
+  -Map<Integer, Employee> employees
+  -Map<String, Project> projects
+  -Map<Integer, Course> courses
+  -List<Participation> participations
+  +University(String)
+  +String getName()
+  +int getEmployeeCount()
+  +void addEmployee(Employee)
+  +void addFaculty(Faculty)
+  +void addProject(Project)
+  +void addCourse(Course)
+  +ResearchAssociate findResearcher(int)
+  +Project findProject(String)
+  +Institute findInstitute(String)
+  +Participation assignProject(int, String, int)
+  +void attachResearcher(int, String)
+  +void assignCourse(int, int)
+  +String describe()
+}
+class ConsoleApp {
+  -University university
+  -Scanner input
+  +ConsoleApp(University, Scanner)
+  +void run()
+  -void assignProject()
+  -String read(String)
+  -int readInt(String)
+  +{static} void main(String[])
+}
+University "1" *-- "1..*" Faculty : состоит из
+Faculty "1" *-- "1..*" Institute : содержит
+Faculty "0..1" -- "1" Employee : декан
+University "1" o-- "1..*" Employee : сотрудники
+Institute "1..*" o-- "0..*" ResearchAssociate : прикрепление
+University "1" o-- "0..*" Project : проекты
+University "1" o-- "0..*" Course : курсы
+University "1" *-- "0..*" Participation : участия
+Participation "0..*" -- "1" ResearchAssociate : сотрудник
+Participation "0..*" -- "1" Project : проект
+Lecturer "0..*" -- "1..*" Course : ведёт
+ConsoleApp "1" --> "1" University : использует
+@enduml

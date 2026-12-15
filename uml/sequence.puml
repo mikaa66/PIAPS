@@ -1,0 +1,39 @@
+@startuml
+title UC-02 — Зарегистрировать участие сотрудника в проекте
+skinparam shadowing false
+actor "Сотрудник отдела" as Staff
+participant "app : ConsoleApp" as App
+participant "university : University" as U
+Staff -> App : выбрать 2, ввести код, проект, часы
+activate App
+App -> App : assignProject()
+App -> App : readInt("Код сотрудника")
+App -> App : read("Название проекта")
+App -> App : readInt("Количество часов")
+App -> U : assignProject(ssNo, projectName, hours)
+activate U
+U -> U : findResearcher(ssNo)
+alt сотрудник не найден
+  U --> App : IllegalArgumentException
+else сотрудник найден
+  U -> U : findProject(projectName)
+  alt проект не найден или участие уже есть
+    U --> App : IllegalArgumentException
+  else проект найден, участие отсутствует
+    alt hours <= 0
+      U --> App : IllegalArgumentException
+    else hours > 0
+      create participant "participation : Participation" as Part
+      U -> Part : Participation(researcher, project, hours)
+      U --> App : participation
+    end
+  end
+end
+deactivate U
+alt успех
+  App --> Staff : Участие зарегистрировано
+else ошибка
+  App --> Staff : Ошибка: причина
+end
+deactivate App
+@enduml

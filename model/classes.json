@@ -1,0 +1,436 @@
+{
+  "classes": [
+    {
+      "name": "Employee",
+      "abstract": true,
+      "parent": null,
+      "fields": [
+        "private final int ssNo",
+        "private final String name",
+        "private final String email"
+      ],
+      "operations": [
+        {
+          "signature": "protected Employee(int ssNo, String name, String email)",
+          "body": "if (ssNo <= 0 || name.isBlank() || !email.contains(\"@\")) throw new IllegalArgumentException(\"Некорректные данные сотрудника\");\nthis.ssNo = ssNo; this.name = name; this.email = email;"
+        },
+        {
+          "signature": "public int getSsNo()",
+          "body": "return ssNo;"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public String getEmail()",
+          "body": "return email;"
+        }
+      ]
+    },
+    {
+      "name": "AdministrativeEmployee",
+      "abstract": false,
+      "parent": "Employee",
+      "fields": [],
+      "operations": [
+        {
+          "signature": "public AdministrativeEmployee(int ssNo, String name, String email)",
+          "body": "super(ssNo, name, email);"
+        }
+      ]
+    },
+    {
+      "name": "ResearchAssociate",
+      "abstract": false,
+      "parent": "Employee",
+      "fields": [
+        "private final String fieldOfStudy",
+        "private final Set<Institute> institutes = new LinkedHashSet<>()"
+      ],
+      "operations": [
+        {
+          "signature": "public ResearchAssociate(int ssNo, String name, String email, String fieldOfStudy, Institute institute)",
+          "body": "super(ssNo, name, email);\nif (fieldOfStudy.isBlank()) throw new IllegalArgumentException(\"Укажите область исследований\");\nthis.fieldOfStudy = fieldOfStudy; attachInstitute(institute);"
+        },
+        {
+          "signature": "public String getFieldOfStudy()",
+          "body": "return fieldOfStudy;"
+        },
+        {
+          "signature": "public void attachInstitute(Institute institute)",
+          "body": "institutes.add(Objects.requireNonNull(institute));"
+        },
+        {
+          "signature": "public Set<Institute> getInstitutes()",
+          "body": "return Collections.unmodifiableSet(institutes);"
+        }
+      ]
+    },
+    {
+      "name": "Lecturer",
+      "abstract": false,
+      "parent": "ResearchAssociate",
+      "fields": [
+        "private final Set<Course> courses = new LinkedHashSet<>()"
+      ],
+      "operations": [
+        {
+          "signature": "public Lecturer(int ssNo, String name, String email, String fieldOfStudy, Institute institute, Course course)",
+          "body": "super(ssNo, name, email, fieldOfStudy, institute);\nteach(course);"
+        },
+        {
+          "signature": "public void teach(Course course)",
+          "body": "courses.add(Objects.requireNonNull(course));"
+        },
+        {
+          "signature": "public Set<Course> getCourses()",
+          "body": "return Collections.unmodifiableSet(courses);"
+        }
+      ]
+    },
+    {
+      "name": "Institute",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final String name",
+        "private final String address"
+      ],
+      "operations": [
+        {
+          "signature": "public Institute(String name, String address)",
+          "body": "if (name.isBlank() || address.isBlank()) throw new IllegalArgumentException(\"Укажите кафедру и адрес\");\nthis.name = name; this.address = address;"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public String getAddress()",
+          "body": "return address;"
+        }
+      ]
+    },
+    {
+      "name": "Faculty",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final String name",
+        "private final Employee dean",
+        "private final List<Institute> institutes = new ArrayList<>()"
+      ],
+      "operations": [
+        {
+          "signature": "public Faculty(String name, Employee dean, Institute institute)",
+          "body": "if (name.isBlank()) throw new IllegalArgumentException(\"Укажите факультет\");\nthis.name = name; this.dean = Objects.requireNonNull(dean); addInstitute(institute);"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public Employee getDean()",
+          "body": "return dean;"
+        },
+        {
+          "signature": "public void addInstitute(Institute institute)",
+          "body": "if (!institutes.contains(Objects.requireNonNull(institute))) institutes.add(institute);"
+        },
+        {
+          "signature": "public List<Institute> getInstitutes()",
+          "body": "return Collections.unmodifiableList(institutes);"
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final String name",
+        "private final LocalDate start",
+        "private final LocalDate end"
+      ],
+      "operations": [
+        {
+          "signature": "public Project(String name, LocalDate start, LocalDate end)",
+          "body": "if (name.isBlank() || end.isBefore(start)) throw new IllegalArgumentException(\"Некорректный проект\");\nthis.name = name; this.start = start; this.end = end;"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public LocalDate getStart()",
+          "body": "return start;"
+        },
+        {
+          "signature": "public LocalDate getEnd()",
+          "body": "return end;"
+        }
+      ]
+    },
+    {
+      "name": "Participation",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final ResearchAssociate researcher",
+        "private final Project project",
+        "private final int hours"
+      ],
+      "operations": [
+        {
+          "signature": "public Participation(ResearchAssociate researcher, Project project, int hours)",
+          "body": "if (hours <= 0) throw new IllegalArgumentException(\"Часы должны быть положительными\");\nthis.researcher = Objects.requireNonNull(researcher); this.project = Objects.requireNonNull(project); this.hours = hours;"
+        },
+        {
+          "signature": "public ResearchAssociate getResearcher()",
+          "body": "return researcher;"
+        },
+        {
+          "signature": "public Project getProject()",
+          "body": "return project;"
+        },
+        {
+          "signature": "public int getHours()",
+          "body": "return hours;"
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final int id",
+        "private final String name",
+        "private final float hours"
+      ],
+      "operations": [
+        {
+          "signature": "public Course(int id, String name, float hours)",
+          "body": "if (id <= 0 || name.isBlank() || !Float.isFinite(hours) || hours <= 0) throw new IllegalArgumentException(\"Некорректный курс\");\nthis.id = id; this.name = name; this.hours = hours;"
+        },
+        {
+          "signature": "public int getId()",
+          "body": "return id;"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public float getHours()",
+          "body": "return hours;"
+        }
+      ]
+    },
+    {
+      "name": "University",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final String name",
+        "private final List<Faculty> faculties = new ArrayList<>()",
+        "private final Map<Integer, Employee> employees = new LinkedHashMap<>()",
+        "private final Map<String, Project> projects = new LinkedHashMap<>()",
+        "private final Map<Integer, Course> courses = new LinkedHashMap<>()",
+        "private final List<Participation> participations = new ArrayList<>()"
+      ],
+      "operations": [
+        {
+          "signature": "public University(String name)",
+          "body": "this.name = name;"
+        },
+        {
+          "signature": "public String getName()",
+          "body": "return name;"
+        },
+        {
+          "signature": "public int getEmployeeCount()",
+          "body": "return employees.size();"
+        },
+        {
+          "signature": "public void addEmployee(Employee employee)",
+          "body": "if (employees.putIfAbsent(employee.getSsNo(), employee) != null) throw new IllegalArgumentException(\"Социальный код уже существует\");"
+        },
+        {
+          "signature": "public void addFaculty(Faculty faculty)",
+          "body": "if (employees.get(faculty.getDean().getSsNo()) != faculty.getDean()) throw new IllegalArgumentException(\"Декан не зарегистрирован\");\nif (faculties.stream().anyMatch(f -> f.getName().equals(faculty.getName()) || f.getDean() == faculty.getDean())) throw new IllegalArgumentException(\"Факультет или декан уже назначен\");\nfaculties.add(faculty);"
+        },
+        {
+          "signature": "public void addProject(Project project)",
+          "body": "if (projects.putIfAbsent(project.getName(), project) != null) throw new IllegalArgumentException(\"Проект уже существует\");"
+        },
+        {
+          "signature": "public void addCourse(Course course)",
+          "body": "if (courses.putIfAbsent(course.getId(), course) != null) throw new IllegalArgumentException(\"ID курса уже существует\");"
+        },
+        {
+          "signature": "public ResearchAssociate findResearcher(int ssNo)",
+          "body": "if (employees.get(ssNo) instanceof ResearchAssociate researcher) return researcher;\nthrow new IllegalArgumentException(\"Научный сотрудник не найден\");"
+        },
+        {
+          "signature": "public Project findProject(String name)",
+          "body": "Project project = projects.get(name);\nif (project == null) throw new IllegalArgumentException(\"Проект не найден\");\nreturn project;"
+        },
+        {
+          "signature": "public Institute findInstitute(String name)",
+          "body": "return faculties.stream().flatMap(f -> f.getInstitutes().stream()).filter(i -> i.getName().equals(name)).findFirst().orElseThrow(() -> new IllegalArgumentException(\"Кафедра не найдена\"));"
+        },
+        {
+          "signature": "public Participation assignProject(int ssNo, String projectName, int hours)",
+          "body": "ResearchAssociate researcher = findResearcher(ssNo);\nProject project = findProject(projectName);\nif (participations.stream().anyMatch(p -> p.getResearcher() == researcher && p.getProject() == project)) throw new IllegalArgumentException(\"Сотрудник уже участвует в проекте\");\nParticipation participation = new Participation(researcher, project, hours);\nparticipations.add(participation);\nreturn participation;"
+        },
+        {
+          "signature": "public void attachResearcher(int ssNo, String instituteName)",
+          "body": "findResearcher(ssNo).attachInstitute(findInstitute(instituteName));"
+        },
+        {
+          "signature": "public void assignCourse(int ssNo, int courseId)",
+          "body": "if (!(findResearcher(ssNo) instanceof Lecturer lecturer)) throw new IllegalArgumentException(\"Сотрудник не преподаватель\");\nCourse course = courses.get(courseId);\nif (course == null) throw new IllegalArgumentException(\"Курс не найден\");\nlecturer.teach(course);"
+        },
+        {
+          "signature": "public String describe()",
+          "body": "StringBuilder out = new StringBuilder(name + \" | Сотрудников: \" + getEmployeeCount() + \"\\n\");\nfor (Faculty f : faculties) {\n    out.append(\"Факультет: \").append(f.getName()).append(\"; декан: \").append(f.getDean().getName()).append(\"\\n\");\n    for (Institute i : f.getInstitutes()) out.append(\"  Кафедра: \").append(i.getName()).append(\" | \").append(i.getAddress()).append(\"\\n\");\n}\nfor (Employee e : employees.values()) {\n    out.append(e.getSsNo()).append(\" | \").append(e.getName()).append(\" | \").append(e.getEmail()).append(\" | \").append(e.getClass().getSimpleName()).append(\"\\n\");\n    if (e instanceof ResearchAssociate r) {\n        out.append(\"  Исследования: \").append(r.getFieldOfStudy()).append(\"; кафедры: \").append(r.getInstitutes().stream().map(Institute::getName).toList()).append(\"\\n\");\n        if (r instanceof Lecturer l) out.append(\"  Курсы: \").append(l.getCourses().stream().map(c -> c.getId() + \" \" + c.getName()).toList()).append(\"\\n\");\n    }\n}\nfor (Project p : projects.values()) out.append(\"Проект: \").append(p.getName()).append(\" | \").append(p.getStart()).append(\" — \").append(p.getEnd()).append(\"\\n\");\nfor (Course c : courses.values()) out.append(\"Курс: \").append(c.getId()).append(\" \").append(c.getName()).append(\" | \").append(c.getHours()).append(\" ч/нед\\n\");\nfor (Participation p : participations) out.append(\"Участие: \").append(p.getResearcher().getName()).append(\" → \").append(p.getProject().getName()).append(\" | \").append(p.getHours()).append(\" ч\\n\");\nreturn out.toString();"
+        }
+      ]
+    },
+    {
+      "name": "ConsoleApp",
+      "abstract": false,
+      "parent": null,
+      "fields": [
+        "private final University university",
+        "private final Scanner input"
+      ],
+      "operations": [
+        {
+          "signature": "public ConsoleApp(University university, Scanner input)",
+          "body": "this.university = university; this.input = input;"
+        },
+        {
+          "signature": "public void run()",
+          "body": "while (true) {\n    System.out.println(\"\\n1. Справочник | 2. Назначить проект | 3. Прикрепить к кафедре | 4. Назначить курс | 0. Выход\");\n    if (!input.hasNextLine()) return;\n    String command = input.nextLine();\n    try {\n        switch (command) {\n            case \"1\" -> System.out.print(university.describe());\n            case \"2\" -> assignProject();\n            case \"3\" -> { university.attachResearcher(readInt(\"Код сотрудника\"), read(\"Название кафедры\")); System.out.println(\"Кафедра назначена\"); }\n            case \"4\" -> { university.assignCourse(readInt(\"Код преподавателя\"), readInt(\"ID курса\")); System.out.println(\"Курс назначен\"); }\n            case \"0\" -> { return; }\n            default -> System.out.println(\"Неизвестная команда\");\n        }\n    } catch (IllegalArgumentException ex) { System.out.println(\"Ошибка: \" + ex.getMessage()); }\n}"
+        },
+        {
+          "signature": "private void assignProject()",
+          "body": "int ssNo = readInt(\"Код сотрудника\");\nString project = read(\"Название проекта\");\nint hours = readInt(\"Количество часов\");\ntry {\n    university.assignProject(ssNo, project, hours);\n    System.out.println(\"Участие зарегистрировано\");\n} catch (IllegalArgumentException ex) { System.out.println(\"Ошибка: \" + ex.getMessage()); }"
+        },
+        {
+          "signature": "private String read(String prompt)",
+          "body": "System.out.print(prompt + \": \"); return input.nextLine();"
+        },
+        {
+          "signature": "private int readInt(String prompt)",
+          "body": "return Integer.parseInt(read(prompt));"
+        },
+        {
+          "signature": "public static void main(String[] args)",
+          "body": "University university = new University(\"Демонстрационный университет\");\nInstitute i = new Institute(\"ИС\", \"Корпус 1\");\nInstitute j = new Institute(\"ПИ\", \"Корпус 2\");\nEmployee dean = new AdministrativeEmployee(101, \"Анна Орлова\", \"dean@example.org\");\nCourse course = new Course(201, \"UML\", 4);\nCourse other = new Course(202, \"Java\", 6);\nResearchAssociate r = new ResearchAssociate(102, \"Иван Петров\", \"research@example.org\", \"Информационные системы\", i);\nLecturer l = new Lecturer(103, \"Мария Соколова\", \"lecturer@example.org\", \"Программирование\", j, course);\nuniversity.addEmployee(dean); university.addEmployee(r); university.addEmployee(l);\nFaculty faculty = new Faculty(\"Компьютерные науки\", dean, i); faculty.addInstitute(j); university.addFaculty(faculty);\nuniversity.addCourse(course); university.addCourse(other);\nuniversity.addProject(new Project(\"Цифровой университет\", LocalDate.of(2026, 9, 1), LocalDate.of(2027, 6, 30)));\nnew ConsoleApp(university, new Scanner(System.in)).run();"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    [
+      "University",
+      "Faculty",
+      "*--",
+      "1",
+      "1..*",
+      "состоит из"
+    ],
+    [
+      "Faculty",
+      "Institute",
+      "*--",
+      "1",
+      "1..*",
+      "содержит"
+    ],
+    [
+      "Faculty",
+      "Employee",
+      "--",
+      "0..1",
+      "1",
+      "декан"
+    ],
+    [
+      "University",
+      "Employee",
+      "o--",
+      "1",
+      "1..*",
+      "сотрудники"
+    ],
+    [
+      "Institute",
+      "ResearchAssociate",
+      "o--",
+      "1..*",
+      "0..*",
+      "прикрепление"
+    ],
+    [
+      "University",
+      "Project",
+      "o--",
+      "1",
+      "0..*",
+      "проекты"
+    ],
+    [
+      "University",
+      "Course",
+      "o--",
+      "1",
+      "0..*",
+      "курсы"
+    ],
+    [
+      "University",
+      "Participation",
+      "*--",
+      "1",
+      "0..*",
+      "участия"
+    ],
+    [
+      "Participation",
+      "ResearchAssociate",
+      "--",
+      "0..*",
+      "1",
+      "сотрудник"
+    ],
+    [
+      "Participation",
+      "Project",
+      "--",
+      "0..*",
+      "1",
+      "проект"
+    ],
+    [
+      "Lecturer",
+      "Course",
+      "--",
+      "0..*",
+      "1..*",
+      "ведёт"
+    ],
+    [
+      "ConsoleApp",
+      "University",
+      "-->",
+      "1",
+      "1",
+      "использует"
+    ]
+  ]
+}

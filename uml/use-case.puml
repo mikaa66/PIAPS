@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+actor "Сотрудник учебно-научного отдела" as Staff
+rectangle "Университетская информационная система" {
+  usecase "UC-01\nПросмотреть справочник\nуниверситета" as UC1
+  usecase "UC-02\nЗарегистрировать участие\nсотрудника в проекте" as UC2
+  usecase "UC-03\nПрикрепить научного\nсотрудника к кафедре" as UC3
+  usecase "UC-04\nНазначить преподавателю\nучебный курс" as UC4
+}
+Staff -- UC1
+Staff -- UC2
+Staff -- UC3
+Staff -- UC4
+@enduml
