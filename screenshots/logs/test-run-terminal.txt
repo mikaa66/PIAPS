@@ -1,0 +1,2 @@
++ python tools/check.py
+OK: 4 use cases, 5 error cases, final data verified

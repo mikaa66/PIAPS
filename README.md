@@ -28,9 +28,45 @@
 | Sequence Diagram | Взаимодействие объектов при регистрации участия в проекте (UC-02) | [Открыть](uml/sequence.puml) |
 | Activity Diagram | Основной и альтернативные сценарии регистрации участия (UC-02) | [Открыть](uml/activity.puml) |
 
+### 1. Диаграмма прецедентов (Use Case)
+
+[![Диаграмма прецедентов](uml/rendered/use-case.png)](uml/rendered/use-case.png)
+
+### 2. Диаграмма классов (Class)
+
+[![Диаграмма классов](uml/rendered/class-diagram.png)](uml/rendered/class-diagram.png)
+
+### 3. Диаграмма последовательностей (Sequence)
+
+Регистрация участия научного сотрудника в проекте (UC-02).
+
+[![Диаграмма последовательностей](uml/rendered/sequence.png)](uml/rendered/sequence.png)
+
+### 4. Диаграмма активностей (Activity)
+
+Основной и альтернативные сценарии UC-02.
+
+[![Диаграмма активностей](uml/rendered/activity.png)](uml/rendered/activity.png)
+
+Изображения подготовлены на основе существующих UML-моделей средствами Graphviz и Matplotlib; это визуализации диаграмм, а не снимки интерфейса Visual Paradigm. Нажмите на изображение для просмотра в полном размере. Редактируемые исходники `.puml` сохранены.
+
 Дополнительно: [текстовый анализ предметной области](model/textual-analysis.md) и [структурная модель классов](model/classes.json).
 
-Для визуального просмотра файлов `.puml` можно использовать PlantUML или соответствующее расширение IDE. Диаграммы представлены редактируемыми исходниками, а не файлами Visual Paradigm (`.vpp`).
+Для визуального просмотра файлов `.puml` можно использовать PlantUML или соответствующее расширение IDE. Диаграммы представлены редактируемыми исходниками и изображениями PNG/SVG, а не файлами Visual Paradigm (`.vpp`).
+
+## Подтверждение выполнения
+
+| Просмотр справочника (UC-01) | Назначение научного проекта (UC-02) |
+|---|---|
+| [![Работа программы](screenshots/application-demo.png)](screenshots/application-demo.png) | [![Научный проект и проверка повторного назначения](screenshots/science-project.png)](screenshots/science-project.png) |
+| **Прикрепление к кафедре и назначение курса (UC-03, UC-04)** | **Автоматическая проверка** |
+| [![Назначение кафедры и курса](screenshots/course-assignment.png)](screenshots/course-assignment.png) | [![Результаты тестирования](screenshots/test-run-terminal.png)](screenshots/test-run-terminal.png) |
+
+**Компиляция JDK 21:**
+
+[![Успешная компиляция Java](screenshots/compilation-terminal.png)](screenshots/compilation-terminal.png)
+
+Скриншоты получены при реальном запуске приложения и проверок в терминале Linux/X11. На изображениях показаны ввод команд, результаты работы программы и обработка повторного назначения в проект. Для просмотра в полном размере нажмите на изображение. Текстовые логи сохранены в [screenshots/logs](screenshots/logs/).
 
 ## Генерация кода и обратный инжиниринг
 
@@ -83,15 +119,14 @@ python tools/check.py
 OK: 4 use cases, 5 error cases, final data verified
 ```
 
-### Скриншот компиляции и работы программы
-
-![Компиляция и выполнение Java-приложения](screenshots/execution.png)
+[Полный демонстрационный запуск всех сценариев](screenshots/execution.png). Отдельные скриншоты приведены в разделе «Подтверждение выполнения».
 
 ## Структура проекта
 
 ```text
 src/                     Исходный код Java (11 классов)
 uml/                     Четыре UML-диаграммы PlantUML
+  rendered/              Изображения UML-диаграмм (PNG и SVG)
 model/
   classes.json           Структурная модель классов
   textual-analysis.md    Текстовый анализ предметной области
@@ -100,7 +135,8 @@ tools/
   reverse.py             Обратный инжиниринг Java → UML
   check.py               Автоматическая проверка
 screenshots/
-  execution.png          Скриншот выполнения программы
+  *.png                  Скриншоты компиляции и работы программы
+  logs/                  Логи демонстрационных запусков и проверок
 README.md                Описание проекта
 ```
 

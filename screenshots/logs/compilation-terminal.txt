@@ -1,0 +1,10 @@
++ java -version
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
++ javac -version
+javac 21.0.12.1
++ mkdir -p build
++ javac -encoding UTF-8 -d build src/AdministrativeEmployee.java src/ConsoleApp.java src/Course.java src/Employee.java src/Faculty.java src/Institute.java src/Lecturer.java src/Participation.java src/Project.java src/ResearchAssociate.java src/University.java
++ echo 'Компиляция завершена успешно (exit code: 0)'
+Компиляция завершена успешно (exit code: 0)
